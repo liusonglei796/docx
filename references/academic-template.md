@@ -8,7 +8,7 @@
 
 1. **Tier 1 — 模板显式指令与批注（最高）**
    - 解包后优先扫描 `word/document.xml` 的括号说明（如 `（小三黑体，居中）`、`（小4号宋体，行距23磅）`、`（1.1.1 用小4号黑体，不加粗）`）、高亮提示、文末 `注：` 条款，以及 `word/comments.xml` 中的教师批注（文风要求、图表要求、禁用双引号 `“”` 或破折号 `——` 等）。
-   - 无条件服从所有显式约束；并在 Step 4 清理全部提示说明文字、批注锚点与失效外部图片引用。
+   - 无条件服从所有显式约束；此类说明仅作施工依据，不保留在定稿中（见 Step 4）。
 2. **Tier 2 — 原节点样式克隆（Style Cloning）**
    - 无显式指令时，直接深拷贝原占位段落的 `<w:pPr>`（`pStyle`、`spacing`、`ind`）与 `<w:rPr>`（`rFonts`、`sz`、`b`）作为母版：
    - **零格式污染**：忠实沿用原占位节点属性；仅当原节点已有 `<w:b/>` 或 Tier 1 明确要求时才加粗，保持原有 `<w:outlineLvl>` 状态而不额外添加（避免左侧出现意外折叠标）。
@@ -41,10 +41,7 @@
 ### Step 3：图表与截图嵌入
 
 - **先文后图**：每张图表前先用正文引出（如“如图 1 所示”、“如表 2-1 所示”）。
-- **网页截图**（Headless Chromium / Playwright）：视口宽收窄至 `800px～1000px`，启用 `--hide-scrollbars` 与 `--force-device-scale-factor=3` 导出无损 PNG；含 Web 图标字体时等待 `document.fonts.ready` 后再截图；裁除四周留白并目视确认无截断或图标缺失。
-- **自绘图表**（架构/流程/用例/时序/类/E-R 图，HTML/SVG 渲染导出 PNG）：
-  - 逻辑画布宽收紧至 `700px～760px`，导出缩放 `≥ 4×`（实出宽 `≥ 2800px`），边框与关系线宽 `≥ 2.2px`，单图高宽比建议 `≤ 1.2`。
-  - 按 `视觉字号(pt) = 图内字号(px) × 嵌入宽(pt) / 画布逻辑宽(px)` 控制缩入 Word 后的真实字号：最小文字（属性/方法/边标签/脚注）**≥ 五号（`10.5 pt`）**，类名与主节点 **≥ 小四（`12 pt`）**，图标题 **≥ 四号（`14 pt`）**；正文采用中高字重（`font-weight: 600～700`）与高对比深色（`#0F172A`）。类较多时精简签名或拆分子图保住字号底线，禁止牺牲字号硬塞宽画布。
+- **网页截图与自绘图表**（需嵌入 Web 界面或架构/流程/类/E-R 图时）：先读 [`diagrams-and-webshots.md`](diagrams-and-webshots.md) 控制视口、4× 导出与缩入字号底线（含无 Playwright/Chromium 时的兜底方案）。
 - **程序与终端运行截图**（需要嵌入命令或程序运行输出时）：先读 [`terminal-capture.md`](terminal-capture.md) 执行真实终端原生截屏（严禁 SVG/HTML 伪造）。
 - **版心尺寸（以模板 XML 实测宽为准）**：
   - 从解包 XML 计算当前容器真实可用宽（`1 pt = 12,700 EMUs`，`1 dxa = 635 EMUs`）：页面版心为 `<w:pgSz w:w>` 减左右 `<w:pgMar>`；表格单元格内为 `<w:tcW>` 减左右单元格内边距。
@@ -55,10 +52,10 @@
 ### Step 4：清理、目录还原与交付验收
 
 - **定稿清理**：删除全部模板括号/高亮提示文字，从 `word/document.xml` 剥离 `<w:commentRangeStart/>`、`<w:commentRangeEnd/>`、`<w:commentReference/>` 批注锚点，清理 `word/_rels/document.xml.rels` 中失效外部图片引用（`TargetMode="External"`），并确认原提示色均已归黑。
-- **目录刷新与 Windows 脚本**：若模板含目录（TOC）且需更新结构或页码，或在 Windows 上使用 PowerShell 处理含中文文本/字体名的 XML，先读 [`toc-refresh.md`](toc-refresh.md)。
+- **目录刷新与还原**（模板含 TOC 域且增删/修改了章节标题或页码时）：按 [`toc-refresh.md`](toc-refresh.md) 处理。
 - **交付验收清单（全部满足）**：
   - [ ] 原始空白模板未被覆盖，交付件已独立命名保存
   - [ ] 模板提示文字、批注锚点、失效外部图片引用与提示色已全部清理
   - [ ] 新增标题与正文段落的 `<w:pPr>` / `<w:rPr>` 与原模板母版一致（无多余 `<w:b/>` 或 `<w:outlineLvl>`）
   - [ ] 自绘图缩入 Word 后最小文字 `≥ 10.5 pt` 且 `4×` 清晰锐利，终端输出图均为真实终端原生截屏
-  - [ ] 通过主 `SKILL.md` 的 `validate.py --original` 零报错校验，并完成渲染图片目视检查（无截断、错位、多余空白页）
+  - [ ] 完成主 `SKILL.md` 的 `Verify Before Delivery`（`validate.py --original` 零报错 + 渲染图片目视无截断、错位、多余空白页）

@@ -6,12 +6,12 @@ license: Proprietary. LICENSE.txt has complete terms
 
 # DOCX Editing and Analysis
 
-A `.docx` is a ZIP archive of XML files. Choose the path by task:
+Choose the path by task:
 
 | Task | Approach |
 |---|---|
 | **Edit** an existing `.docx` / `.dotx` | `unzip` → edit XML parts → `zip` |
-| **Read** content | `pandoc -t markdown file.docx` (fallback: Python `zipfile` + `xml.etree.ElementTree` on `word/document.xml`) |
+| **Read** content | `pandoc -t markdown file.docx` (fallback: Python `zipfile` + `defusedxml` on `word/document.xml`, `word/comments.xml`, and `word/header*.xml`/`footer*.xml`) |
 | **Fill a Chinese coursework / lab report template** (课设/实验报告/带批注模板) | Read [`references/academic-template.md`](references/academic-template.md) first, then use the XML edit workflow below |
 | **Redline (tracked changes), accept changes, or add/edit comments** | Read [`references/redlining-and-comments.md`](references/redlining-and-comments.md) |
 
@@ -20,6 +20,7 @@ A `.docx` is a ZIP archive of XML files. Choose the path by task:
 ## Editing Existing Documents
 
 Convert legacy `.doc` files first: `python scripts/office/soffice.py --headless --convert-to docx file.doc`.
+Edit XML with Python UTF-8 I/O (avoid PowerShell 5.1 scripts with inline non-ASCII text, which defaults to CP936/GBK on Windows).
 
 ```bash
 unzip -q doc.docx -d unpacked/
@@ -46,4 +47,4 @@ Complete both checks on every edited `.docx`:
 ## Dependencies
 
 - **Required for scripts**: `python` (`defusedxml`, `lxml`), `zip` / `unzip`
-- **Optional by branch**: `pandoc` (markdown reading) · LibreOffice `soffice` + `pdftoppm` (visual checks, `.doc` conversion, `accept_changes.py`; `soffice.py` invokes `gcc` if `AF_UNIX` sockets are sandboxed)
+- **Optional by branch**: `pandoc` (markdown reading) · LibreOffice `soffice` + `pdftoppm` (visual checks, `.doc` conversion, `accept_changes.py`; `soffice.py` invokes `gcc` if `AF_UNIX` sockets are sandboxed) · Playwright / Chromium (template web screenshots and HTML/SVG diagram rendering)
