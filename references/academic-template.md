@@ -41,7 +41,7 @@
 ### Step 3：图表与截图嵌入
 
 - **先文后图**：每张图表前先用正文引出（如“如图 1 所示”、“如表 2-1 所示”）。
-- **自绘技术图表与 Web 应用截图**：自绘架构/流程/用例/时序/类/E-R 图（**不用浏览器**，本地矢量/Python 直出高清 PNG）或运行 Web 应用后**用浏览器截图**，均先读 [`diagrams-and-webshots.md`](diagrams-and-webshots.md)。
+- **自绘技术图表与 Web 应用截图**：自绘架构/流程/用例/时序/类/E-R 图（HTML/SVG 经无头浏览器 `≥ 4×` 导出）或运行 Web 应用后浏览器截实图，均先读 [`diagrams-and-webshots.md`](diagrams-and-webshots.md)。
 - **程序与终端运行截图**（需要嵌入命令或程序运行输出时）：先读 [`terminal-capture.md`](terminal-capture.md) 执行真实终端原生截屏（严禁 SVG/HTML 伪造）。
 - **版心尺寸（以模板 XML 实测宽为准）**：
   - 从解包 XML 计算当前容器真实可用宽（`1 pt = 12,700 EMUs`，`1 dxa = 635 EMUs`）：页面版心为 `<w:pgSz w:w>` 减左右 `<w:pgMar>`；表格单元格内为 `<w:tcW>` 减左右单元格内边距。

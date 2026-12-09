@@ -11,7 +11,7 @@ An AI agent skill for reading, editing, redlining, commenting, and filling Chine
 ├── SKILL.md                             # Lean top-level task router, XML edit pipeline & delivery checks
 ├── references/
 │   ├── academic-template.md             # 3-tier style resolution & 4-step coursework/lab report flow
-│   ├── diagrams-and-webshots.md         # Browser-free technical diagrams & live web-app browser screenshots
+│   ├── diagrams-and-webshots.md         # Browser-rendered HTML/SVG diagrams (4x) & live web-app screenshots
 │   ├── terminal-capture.md              # Cross-platform native terminal screenshot specification
 │   ├── toc-refresh.md                   # 3-step TOC snapshot restoration & Linux fallback
 │   └── redlining-and-comments.md        # Tracked changes (<w:ins>/<w:del>), accept_changes & comments
@@ -47,7 +47,7 @@ git clone https://github.com/liusonglei796/docx.git .agents/skills/docx
 - **Optional by branch**:
   - `pandoc` — fast Markdown reading of `.docx` files
   - LibreOffice `soffice` + `pdftoppm` — `.doc` → `.docx` conversion, `accept_changes.py`, and PDF/PNG visual inspection (`soffice.py` uses `gcc` if `AF_UNIX` sockets are sandboxed)
-  - `Playwright` / `Chromium` / host browser tool — live web-app screenshots (not needed for self-drawn diagrams)
+  - `Playwright` / `Chromium` / host browser tool — HTML/SVG `4×` diagram export and live web-app screenshots
 
 ## What's New in v2.0
 
