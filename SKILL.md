@@ -47,4 +47,4 @@ Complete both checks on every edited `.docx`:
 ## Dependencies
 
 - **Required for scripts**: `python` (`defusedxml`, `lxml`), `zip` / `unzip`
-- **Optional by branch**: `pandoc` (markdown reading) · LibreOffice `soffice` + `pdftoppm` (visual checks, `.doc` conversion, `accept_changes.py`; `soffice.py` invokes `gcc` if `AF_UNIX` sockets are sandboxed) · Playwright / Chromium (template web screenshots and HTML/SVG diagram rendering)
+- **Optional by branch**: `pandoc` (markdown reading) · LibreOffice `soffice` + `pdftoppm` (visual checks, `.doc` conversion, `accept_changes.py`; `soffice.py` invokes `gcc` if `AF_UNIX` sockets are sandboxed) · browser / Playwright / Chromium (live web-app screenshots in academic templates)
